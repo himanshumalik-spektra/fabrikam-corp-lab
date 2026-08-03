@@ -1,0 +1,14 @@
+# Normalise line endings so the lab setup patches in .lab/patches apply
+# identically on Windows, macOS and Linux clones.
+* text eol=lf
+
+*.py    text eol=lf
+*.md    text eol=lf
+*.sql   text eol=lf
+*.json  text eol=lf
+*.patch text eol=lf
+*.ps1   text eol=lf
+
+*.png binary
+*.jpg binary
+*.db  binary
