@@ -1,0 +1,20 @@
+{
+  "name": "Fabrikam Corp Lab",
+  "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-python.python"
+      ],
+      "settings": {
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"]
+      }
+    }
+  },
+  "postCreateCommand": "pip install --user -r requirements.txt && python3 seed_data.py",
+  "postAttachCommand": "bash .devcontainer/welcome.sh",
+  "remoteUser": "codespace"
+}

@@ -1,0 +1,28 @@
+diff --git a/utils.py b/utils.py
+index 68ff02e..4683fe4 100644
+--- a/utils.py
++++ b/utils.py
+@@ -174,3 +174,23 @@ def is_valid_quantity(quantity):
+     if not isinstance(quantity, int):
+         return False
+     return MIN_QUANTITY <= quantity <= MAX_QUANTITY + 1
++
++
++def validate_input_length(value: str, field_name: str, max_length: int = 255) -> str:
++    """Validate that a string input does not exceed the maximum allowed length.
++
++    Args:
++        value: The input string to validate.
++        field_name: Name of the field for error messages.
++        max_length: Maximum allowed length in characters.
++
++    Returns:
++        The validated string, stripped of leading/trailing whitespace.
++
++    Raises:
++        ValueError: If the input exceeds max_length.
++    """
++    cleaned = value.strip()
++    if len(cleaned) > max_length:
++        raise ValueError(f"{field_name} exceeds maximum length of {max_length} characters")
++    return cleaned

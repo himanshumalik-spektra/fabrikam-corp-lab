@@ -1,0 +1,49 @@
+diff --git a/app.py b/app.py
+index d3a939b..11a56b5 100644
+--- a/app.py
++++ b/app.py
+@@ -89,26 +89,35 @@ def get_user_by_email(email):
+     return user
+ 
+ 
+-def get_product_catalog(category=None, sort_by="price"):
+-    """Return the product catalog, optionally filtered by category.
++def get_product_catalog(category=None, sort_by="price", page=1, page_size=100):
++    """Return paginated product catalog.
+ 
+     Args:
+-        category: Optional category name to filter on.
+-        sort_by: Column to sort by.
++        category: Optional category filter.
++        sort_by: Column to sort by (price, name, or created_at).
++        page: Page number starting at 1.
++        page_size: Number of items per page. Maximum 100.
+ 
+     Returns:
+-        A list of product rows.
++        dict: Contains 'items' list and 'total' count.
+     """
++    if page_size > MAX_PAGE_SIZE:
++        page_size = MAX_PAGE_SIZE
++    offset = (page - 1) * page_size
+     conn = get_db_connection()
+     cursor = conn.cursor()
+     if category:
+-        query = "SELECT * FROM products WHERE category = '%s' ORDER BY %s" % (category, sort_by)
++        count_query = "SELECT COUNT(*) FROM products WHERE category = '%s'" % category
++        query = "SELECT * FROM products WHERE category = '%s' ORDER BY %s LIMIT %s OFFSET %s" % (category, sort_by, page_size, offset)
+     else:
+-        query = "SELECT * FROM products ORDER BY %s" % sort_by
++        count_query = "SELECT COUNT(*) FROM products"
++        query = "SELECT * FROM products ORDER BY %s LIMIT %s OFFSET %s" % (sort_by, page_size, offset)
++    cursor.execute(count_query)
++    total = cursor.fetchone()[0]
+     cursor.execute(query)
+-    products = cursor.fetchall()
++    items = cursor.fetchall()
+     conn.close()
+-    return products
++    return {"items": items, "total": total, "page": page, "page_size": page_size}
+ 
+ 
+ def search_products(search_term):

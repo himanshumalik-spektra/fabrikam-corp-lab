@@ -1,0 +1,39 @@
+{
+  "pullRequests": [
+    {
+      "branch": "fix/email-validation",
+      "patch": "01-email-validation.patch",
+      "commit": "Fix validate_email to accept plus signs in email addresses",
+      "title": "Fix: Email validation rejects valid email addresses with plus signs",
+      "body": "Fixes #1. The original regex did not include the + character in the valid character set. Updated to an RFC-compliant pattern that also allows subdomains. Tested with: user+tag@example.com, user.name+filter@subdomain.example.co.uk."
+    },
+    {
+      "branch": "feature/input-validation",
+      "patch": "02-input-validation.patch",
+      "commit": "Add validate_input_length utility function",
+      "title": "Feature: Add input length validation utility",
+      "body": "Partial fix for #17. Adds a reusable input length validator. Next step: apply this to all API entry points."
+    },
+    {
+      "branch": "feature/health-check",
+      "patch": "03-health-check.patch",
+      "commit": "Add health_check function for Kubernetes liveness probe",
+      "title": "Feature: Add health check endpoint (fixes #14)",
+      "body": "Closes #14. Adds a health_check function that verifies database connectivity and returns uptime, plus the module-level uptime clock it needs.\n\nOpen question for reviewers: the database probe catches a broad Exception and binds an unused variable. Should that be narrowed to sqlite3.Error before we merge?"
+    },
+    {
+      "branch": "fix/notification-security",
+      "patch": "04-notification-security.patch",
+      "commit": "Replace os.system sendmail with smtplib to fix command injection (fixes #11)",
+      "title": "Security: Replace shell-based email with smtplib (fixes #11)",
+      "body": "Fixes #11 and partially addresses #19. Replaces the os.system sendmail call with Python smtplib, so no user-controlled string ever reaches a shell. SMTP credentials are now read from environment variables.\n\nOpen question for reviewers: the send path swallows every exception and returns False, which hides SMTP configuration errors from the caller. Worth narrowing before merge?"
+    },
+    {
+      "branch": "feature/catalog-pagination",
+      "patch": "05-catalog-pagination.patch",
+      "commit": "Add pagination to get_product_catalog (fixes #5)",
+      "title": "Feature: Add pagination to product catalog (fixes #5)",
+      "body": "Fixes #5. Adds page/page_size parameters capped at MAX_PAGE_SIZE and returns a total count alongside the items.\n\nNote: this changes the return type from a list to a dict, so every caller needs updating. The SQL is still assembled with string formatting - flagged in #2 - and I have not changed that here."
+    }
+  ]
+}

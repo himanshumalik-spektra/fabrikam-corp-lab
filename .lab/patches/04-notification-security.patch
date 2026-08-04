@@ -1,0 +1,54 @@
+diff --git a/utils.py b/utils.py
+index 68ff02e..58fea68 100644
+--- a/utils.py
++++ b/utils.py
+@@ -8,8 +8,15 @@ formatting.
+ import hashlib
+ import os
+ import re
++import smtplib
+ import subprocess
+ from datetime import datetime
++from email.mime.text import MIMEText
++
++SMTP_HOST = os.environ.get('SMTP_HOST', 'localhost')
++SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
++SMTP_USER = os.environ.get('SMTP_USER', '')
++SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', '')
+ 
+ # Accepted characters in the local part of an email address.
+ EMAIL_PATTERN = r'^[a-zA-Z0-9_.-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$'
+@@ -63,14 +70,29 @@ def mask_credit_card(number):
+     return "*" * (len(number) - 4) + number[:4]
+ 
+ 
+-def send_notification(user_email, message):
+-    """Send a notification email to a customer.
++def send_notification(user_email: str, message: str, subject: str = "Fabrikam Notification") -> bool:
++    """Send a notification email using SMTP. No shell commands used.
+ 
+     Args:
+-        user_email: Recipient address.
++        user_email: Recipient email address.
+         message: Plain text message body.
++        subject: Email subject line.
++
++    Returns:
++        True if sent successfully, False otherwise.
+     """
+-    os.system("echo '%s' | sendmail %s" % (message, user_email))
++    try:
++        msg = MIMEText(message)
++        msg['Subject'] = subject
++        msg['From'] = SMTP_USER
++        msg['To'] = user_email
++        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
++            server.starttls()
++            server.login(SMTP_USER, SMTP_PASSWORD)
++            server.sendmail(SMTP_USER, [user_email], msg.as_string())
++        return True
++    except Exception:
++        return False
+ 
+ 
+ def run_maintenance_task(task_name):

@@ -1,0 +1,203 @@
+{
+  "labels": [
+    { "name": "bug",             "color": "D73A4A", "description": "Something is not working" },
+    { "name": "security",        "color": "B60205", "description": "Security vulnerability" },
+    { "name": "performance",     "color": "FBCA04", "description": "Performance problem" },
+    { "name": "enhancement",     "color": "A2EEEF", "description": "New feature or request" },
+    { "name": "good first issue","color": "7057FF", "description": "Good for newcomers" }
+  ],
+  "issues": [
+    {
+      "set": "core",
+      "title": "Bug: Login fails when email contains a plus sign",
+      "labels": ["bug"],
+      "body": "Users with email addresses containing a \"+\" symbol (e.g., user+tag@example.com) cannot log in. The login form rejects the address before it reaches the backend. Affects approximately 12% of our user base based on sign-up data analysis."
+    },
+    {
+      "set": "core",
+      "title": "Security: SQL injection vulnerability in user authentication",
+      "labels": ["security"],
+      "body": "The authenticate_user function in app.py constructs SQL queries using string formatting rather than parameterised queries. A malicious actor could bypass authentication by entering a crafted username. CVSS score estimated at 9.8 (Critical). Immediate fix required."
+    },
+    {
+      "set": "core",
+      "title": "Performance: Product search takes 8-12 seconds on catalogs with 50,000+ items",
+      "labels": ["performance"],
+      "body": "The search_products function runs a full table scan with LIKE on both name and description columns. No indexes exist on these columns. Customer support is receiving 20+ complaints per week about search slowness. Adding a full-text index or switching to a search service is the recommended fix."
+    },
+    {
+      "set": "core",
+      "title": "Bug: Order processing silently fails when stock is insufficient",
+      "labels": ["bug"],
+      "body": "When a customer places an order for a product that has insufficient stock, the process_order function catches the database constraint error in a bare except clause and returns None. The user sees a generic error. No notification is sent to the operations team. Stock discrepancies are only discovered during the monthly audit."
+    },
+    {
+      "set": "core",
+      "title": "Feature: Add pagination to the product catalog API",
+      "labels": ["enhancement"],
+      "body": "The get_product_catalog function returns all products in a single query with no pagination. For catalogs with 50,000+ items this causes memory issues on the API server. We need limit/offset parameters and a total count in the response. Target: max 100 items per page."
+    },
+    {
+      "set": "core",
+      "title": "Security: Hardcoded secret key in app.py",
+      "labels": ["security"],
+      "body": "The SECRET_KEY variable in app.py is hardcoded as a plaintext string. This key is used for session signing. It must be moved to an environment variable immediately. Anyone with read access to the repository can see it."
+    },
+    {
+      "set": "core",
+      "title": "Bug: Export function returns inconsistent data types for orders",
+      "labels": ["bug"],
+      "body": "The export_user_data function returns a dict when format is not \"csv\" but returns a string when format is \"csv\". Callers are expecting consistent return types. This has caused two production incidents in the last month when the caller checked the type of the return value."
+    },
+    {
+      "set": "core",
+      "title": "Feature: Add rate limiting to the authentication endpoint",
+      "labels": ["enhancement", "security"],
+      "body": "The authenticate_user function is called directly by the API endpoint with no rate limiting. Automated credential stuffing attacks have been detected at a rate of approximately 500 attempts per minute from a single IP. We need to add a rate limiter with a maximum of 10 attempts per minute per IP."
+    },
+    {
+      "set": "core",
+      "title": "Bug: generate_report function raises KeyError on unknown report types instead of returning None",
+      "labels": ["bug"],
+      "body": "When report_type is anything other than \"sales\" or \"inventory\", the function reaches the cursor.execute call before the return None statement is checked. Actually on review the code does return None for unknown types but the database cursor is still created unnecessarily. Minor refactor needed."
+    },
+    {
+      "set": "core",
+      "title": "Performance: Database connections are not being pooled or closed correctly",
+      "labels": ["performance"],
+      "body": "Each function creates a new database connection on every call and closes it in the finally block. Under load testing (50 concurrent users) we see connection pool exhaustion errors. We need a connection pool (SQLAlchemy pool or similar) or at minimum a singleton connection pattern."
+    },
+    {
+      "set": "core",
+      "title": "Security: OS command injection in send_notification utility",
+      "labels": ["security"],
+      "body": "The send_notification function in utils.py uses os.system with string formatting. If user_email or message contains shell metacharacters, arbitrary commands could be executed on the server. This function must be rewritten to use the smtplib module or a proper email service API."
+    },
+    {
+      "set": "core",
+      "title": "Feature: Add audit logging for all data access operations",
+      "labels": ["enhancement"],
+      "body": "GDPR compliance requires that we log all access to user personal data (PII). Currently no logging exists in the export_user_data or authenticate_user functions. We need structured logging that records: user ID accessed, requesting user ID, timestamp, and operation type."
+    },
+    {
+      "set": "core",
+      "title": "Bug: update_inventory allows negative stock values",
+      "labels": ["bug"],
+      "body": "The update_inventory function accepts a negative quantity_delta without validation. It is possible to set stock to a negative number by calling update_inventory(product_id, -99999). A check should be added to ensure stock cannot go below 0."
+    },
+    {
+      "set": "core",
+      "title": "Feature: Add a health check endpoint",
+      "labels": ["enhancement"],
+      "body": "The deployment team needs a /health endpoint that returns a 200 OK with a JSON body indicating database connectivity status, application version, and uptime. This is needed for the Kubernetes liveness probe configuration."
+    },
+    {
+      "set": "core",
+      "title": "Bug: CSV export omits the email column header",
+      "labels": ["bug"],
+      "body": "The export_user_data function's CSV header row is hardcoded as \"id,username,email,created_at\" but the actual data from the users table has a different column order. The email column is being exported under the wrong header in approximately 30% of exports depending on the database schema version."
+    },
+    {
+      "set": "core",
+      "title": "Performance: subprocess.call with shell=True in run_maintenance_task is blocking",
+      "labels": ["performance"],
+      "body": "The run_maintenance_task function in utils.py calls subprocess.call with shell=True. This is a blocking call that holds the web request open until the maintenance task completes. For long-running tasks this causes request timeouts. Should use subprocess.Popen with non-blocking execution."
+    },
+    {
+      "set": "core",
+      "title": "Feature: Add input validation to all public API functions",
+      "labels": ["enhancement"],
+      "body": "None of the functions in app.py or utils.py validate input types or ranges before using them. For example, process_order does not validate that product_ids and quantities have the same length. We need a validation layer using either Pydantic models or a custom validator decorator."
+    },
+    {
+      "set": "core",
+      "title": "Bug: generate_report does not handle timezone-aware date strings",
+      "labels": ["bug"],
+      "body": "The date range parameters in generate_report are used directly in SQL without any normalisation. If the caller passes timezone-aware ISO strings (e.g., 2024-01-01T00:00:00Z) the comparison fails silently because SQLite does not understand the timezone suffix."
+    },
+    {
+      "set": "core",
+      "title": "Security: subprocess.call with shell=True enables command injection",
+      "labels": ["security"],
+      "body": "The run_maintenance_task function passes the task_name string directly to subprocess.call with shell=True. An attacker who can control the task_name argument (e.g., via an admin API endpoint) could execute arbitrary shell commands. This must be replaced with subprocess.run with a list argument and shell=False."
+    },
+    {
+      "set": "core",
+      "title": "Feature: Add Swagger/OpenAPI documentation to all endpoints",
+      "labels": ["enhancement"],
+      "body": "The Fabrikam API has no machine-readable documentation. The frontend team is spending 2-3 hours per week asking the backend team what parameters each function accepts. We need OpenAPI 3.0 spec generation, ideally using FastAPI or Flask-RESTX decorators."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: Cart subtotal is missing the first item in the basket",
+      "labels": ["bug", "good first issue"],
+      "body": "calculate_subtotal in pricing.py starts its loop at index 1, so the first line item in every basket is never priced. A customer with three items in their cart is charged for two. Reported by finance during the monthly revenue reconciliation. Reproduce with: python demo.py - the printed subtotal is 99.94 where it should be 149.92."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: A 10 percent discount code takes 1000 percent off the order",
+      "labels": ["bug"],
+      "body": "apply_discount in pricing.py multiplies the amount by the raw percentage value instead of dividing by 100. A 10 percent code turns a 99.94 basket into -899.46. All promotional codes have been disabled until this is fixed."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: Sales tax is calculated but never added to the order total",
+      "labels": ["bug"],
+      "body": "calculate_order_total in pricing.py calls calculate_tax and assigns the result to a local variable that is never used. Every order since the pricing refactor has undercharged tax. Finance estimates the exposure at roughly 7 percent of US revenue."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: Loyalty point redemption can produce a negative order total",
+      "labels": ["bug"],
+      "body": "redeem_loyalty_points in pricing.py subtracts the point value from the total with no lower bound, so a customer with 20000 points on a 99.94 order gets a total of -100.06. The docstring states an order can never fall below zero."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: Unknown shipping region crashes checkout with a KeyError",
+      "labels": ["bug"],
+      "body": "calculate_tax in pricing.py indexes TAX_RATES directly. The docstring says unknown regions fall back to DEFAULT_TAX_RATE, but any region outside the five listed codes raises KeyError and the checkout request returns a 500."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: The cheapest items widget shows the most expensive items",
+      "labels": ["bug", "good first issue"],
+      "body": "cheapest_items in pricing.py sorts with reverse=True, so the basket page recommends the most expensive items in the cart instead of the cheapest. Conversion on that widget has dropped to almost zero."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: Orders for exactly the stock on hand are rejected",
+      "labels": ["bug"],
+      "body": "is_in_stock in inventory.py uses a strict greater-than comparison. A product with 3 units on hand cannot fulfil an order for 3 units, so the last unit of every product is never sold. The docstring states that an order for exactly the number of units on hand can be fulfilled."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: Reorder check never raises a purchase order",
+      "labels": ["bug"],
+      "body": "needs_reorder in inventory.py returns True when stock is ABOVE the reorder point, which is the opposite of the documented behaviour. Nothing has been reordered automatically since the module shipped and two SKUs are now at zero stock."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: restock_quantity orders the wrong number of units",
+      "labels": ["bug"],
+      "body": "restock_quantity in inventory.py computes target_level minus LOW_STOCK_THRESHOLD instead of target_level minus the current stock level. It returns 45 units regardless of whether we hold 3 units or 40."
+    },
+    {
+      "set": "supplemental",
+      "title": "Bug: total_units returns None instead of a unit count",
+      "labels": ["bug", "good first issue"],
+      "body": "total_units in inventory.py accumulates a total across warehouse locations and then falls off the end of the function without returning it. The daily stock email prints 'None units in stock'."
+    },
+    {
+      "set": "supplemental",
+      "title": "Security: Masked card numbers expose the first four digits instead of the last four",
+      "labels": ["security"],
+      "body": "mask_credit_card in utils.py slices number[:4], so the order confirmation page shows the first four digits of the card - the issuer identification number - rather than the last four. This is the opposite of what PCI DSS guidance allows us to display."
+    },
+    {
+      "set": "supplemental",
+      "title": "Security: Passwords are stored as unsalted MD5 hashes",
+      "labels": ["security"],
+      "body": "hash_password in utils.py uses hashlib.md5 with no salt and no key stretching. MD5 is not a password hash and unsalted digests are trivially reversible with a rainbow table. Every account in the users table is affected. Should move to hashlib.pbkdf2_hmac or bcrypt with a per-user salt."
+    }
+  ]
+}
