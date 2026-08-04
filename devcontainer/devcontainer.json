@@ -15,6 +15,6 @@
     }
   },
   "postCreateCommand": "pip install --user -r requirements.txt && python3 seed_data.py",
-  "postAttachCommand": "bash .devcontainer/welcome.sh",
+  "postAttachCommand": "bash devcontainer/welcome.sh",
   "remoteUser": "codespace"
 }

@@ -65,7 +65,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module map and data flo
 │   └── ARCHITECTURE.md  Module map, data flow, and known gaps
 ├── tests/
 │   └── test_pricing.py  Unit tests for pricing and utility helpers
-├── .devcontainer/       Codespaces configuration
+├── devcontainer/        Codespaces configuration (see note below)
 └── lab/                 Lab environment setup - not part of the application
     ├── setup-lab.sh     Creates the issues and pull requests in your fork (bash)
     ├── setup-lab.ps1    The same, for Windows PowerShell
@@ -73,6 +73,14 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module map and data flo
     ├── pull-requests.json
     └── patches/         The code diff behind each pull request
 ```
+
+> [!NOTE]
+> The Codespaces config lives in `devcontainer/` rather than the conventional
+> `.devcontainer/`. GitHub only auto-detects the dotted name, so a Codespace
+> **will not** apply this config automatically - it starts from the default
+> image instead. Install the dependencies and extensions by hand after the
+> Codespace opens (see [lab/README.md](lab/README.md)), or rename the folder
+> back to `.devcontainer/` to restore automatic setup.
 
 ## Getting Started
 

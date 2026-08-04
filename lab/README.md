@@ -15,15 +15,28 @@ install and the GitHub CLI is already signed in.
    click **Fork**. Your facilitator will give you the `<org>` name.
 2. On **your fork**, click **Code** - **Codespaces** - **Create codespace on main**.
    First start takes a couple of minutes.
-3. In the Codespace terminal:
+3. Set the Codespace up. This repository keeps its Codespaces config in
+   `devcontainer/` rather than `.devcontainer/`, and GitHub only auto-detects the
+   dotted name - so the Codespace starts from the default image and none of this
+   happens on its own:
+
+```bash
+pip install --user -r requirements.txt   # install dependencies
+python3 seed_data.py                     # create the local database
+```
+
+   Then install the **GitHub Copilot** and **GitHub Copilot Chat** extensions
+   from the Extensions panel, so Copilot Chat and `@workspace` are available.
+
+4. Create the issues and pull requests:
 
 ```bash
 bash lab/setup-lab.sh --dry-run   # preview, changes nothing
 bash lab/setup-lab.sh             # create everything
 ```
 
-No install, no `gh auth login`, no PowerShell execution policy. Copilot Chat and
-`@workspace` work in the Codespace, so you can do all of Challenge 02 there.
+The GitHub CLI is already signed in inside a Codespace, so there is no
+`gh auth login` step and no PowerShell execution policy to work around.
 
 ## Option 2: Your Windows lab VM
 
