@@ -39,11 +39,11 @@
     facilitator seeding the original repository.
 
 .EXAMPLE
-    .\.lab\setup-lab.ps1 -DryRun
+    .\lab\setup-lab.ps1 -DryRun
     Preview everything without changing anything.
 
 .EXAMPLE
-    .\.lab\setup-lab.ps1
+    .\lab\setup-lab.ps1
     Full setup: labels, 32 issues, 5 pull requests with Copilot review requested.
 
 .NOTES
@@ -179,7 +179,7 @@ $issuesPath = Join-Path $LabDir 'issues.json'
 $prPath = Join-Path $LabDir 'pull-requests.json'
 foreach ($required in @($issuesPath, $prPath, $PatchDir)) {
     if (-not (Test-Path $required)) {
-        throw "Missing lab data: $required. Re-clone your fork to restore the .lab folder."
+        throw "Missing lab data: $required. Re-clone your fork to restore the lab folder."
     }
 }
 $issueData = Get-Content -Raw -Encoding UTF8 $issuesPath | ConvertFrom-Json

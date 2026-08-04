@@ -18,8 +18,8 @@ install and the GitHub CLI is already signed in.
 3. In the Codespace terminal:
 
 ```bash
-bash .lab/setup-lab.sh --dry-run   # preview, changes nothing
-bash .lab/setup-lab.sh             # create everything
+bash lab/setup-lab.sh --dry-run   # preview, changes nothing
+bash lab/setup-lab.sh             # create everything
 ```
 
 No install, no `gh auth login`, no PowerShell execution policy. Copilot Chat and
@@ -45,8 +45,8 @@ cd fabrikam-corp-lab
 Then run the PowerShell version from anywhere inside the clone:
 
 ```powershell
-.\.lab\setup-lab.ps1 -DryRun   # preview, creates nothing
-.\.lab\setup-lab.ps1           # create everything
+.\lab\setup-lab.ps1 -DryRun   # preview, creates nothing
+.\lab\setup-lab.ps1           # create everything
 ```
 
 ## What You Get
@@ -66,7 +66,7 @@ Challenge 02.
 
 | What it does | Codespaces / bash | Windows / PowerShell |
 |---|---|---|
-| Everything: labels, 32 issues, 5 PRs | `bash .lab/setup-lab.sh` | `.\.lab\setup-lab.ps1` |
+| Everything: labels, 32 issues, 5 PRs | `bash lab/setup-lab.sh` | `.\lab\setup-lab.ps1` |
 | The 20 triage issues only | `--issue-set core` | `-IssueSet core` |
 | Issues only | `--skip-prs` | `-SkipPullRequests` |
 | Pull requests only | `--issue-set none` | `-IssueSet none` |
@@ -99,7 +99,7 @@ enabled - tell your facilitator.
 stopping it. Start it explicitly instead:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\.lab\setup-lab.ps1
+powershell -ExecutionPolicy Bypass -File .\lab\setup-lab.ps1
 ```
 
 **"No working Python 3 was found"** (bash only) - the script uses Python to read

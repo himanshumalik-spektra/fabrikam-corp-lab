@@ -20,18 +20,18 @@ tab and no pull requests. Recreate them in your own fork with one command.
 **In a Codespace** (easiest - nothing to install, GitHub CLI already signed in):
 
 ```bash
-bash .lab/setup-lab.sh --dry-run   # preview, changes nothing
-bash .lab/setup-lab.sh             # 32 issues + 5 pull requests, ~1 minute
+bash lab/setup-lab.sh --dry-run   # preview, changes nothing
+bash lab/setup-lab.sh             # 32 issues + 5 pull requests, ~1 minute
 ```
 
 **On a Windows VM** (needs the [GitHub CLI](https://cli.github.com) and `gh auth login`):
 
 ```powershell
-.\.lab\setup-lab.ps1 -DryRun
-.\.lab\setup-lab.ps1
+.\lab\setup-lab.ps1 -DryRun
+.\lab\setup-lab.ps1
 ```
 
-Full instructions, options and troubleshooting: [.lab/README.md](.lab/README.md).
+Full instructions, options and troubleshooting: [lab/README.md](lab/README.md).
 
 ## What This Service Does
 
@@ -66,7 +66,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module map and data flo
 ├── tests/
 │   └── test_pricing.py  Unit tests for pricing and utility helpers
 ├── .devcontainer/       Codespaces configuration
-└── .lab/                Lab environment setup - not part of the application
+└── lab/                 Lab environment setup - not part of the application
     ├── setup-lab.sh     Creates the issues and pull requests in your fork (bash)
     ├── setup-lab.ps1    The same, for Windows PowerShell
     ├── issues.json      Issue titles, bodies and labels

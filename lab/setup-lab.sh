@@ -10,12 +10,12 @@
 # WSL, or on macOS/Linux. Both scripts do exactly the same thing.
 #
 # Usage:
-#   ./.lab/setup-lab.sh --dry-run          Preview everything, change nothing
-#   ./.lab/setup-lab.sh                    Labels + 32 issues + 5 pull requests
-#   ./.lab/setup-lab.sh --issue-set core   The 20 triage issues only
-#   ./.lab/setup-lab.sh --issue-set none   Pull requests only
-#   ./.lab/setup-lab.sh --skip-prs         Issues only
-#   ./.lab/setup-lab.sh --allow-upstream   Permit running on a non-fork
+#   ./lab/setup-lab.sh --dry-run          Preview everything, change nothing
+#   ./lab/setup-lab.sh                    Labels + 32 issues + 5 pull requests
+#   ./lab/setup-lab.sh --issue-set core   The 20 triage issues only
+#   ./lab/setup-lab.sh --issue-set none   Pull requests only
+#   ./lab/setup-lab.sh --skip-prs         Issues only
+#   ./lab/setup-lab.sh --allow-upstream   Permit running on a non-fork
 #
 # Requires: git, python3, and the GitHub CLI (gh). In a Codespace all three are
 # already installed and gh is already signed in.
@@ -165,7 +165,7 @@ fi
 ok "working tree is clean"
 
 for required in "$ISSUES_JSON" "$PRS_JSON" "$PATCH_DIR"; do
-    [ -e "$required" ] || die "Missing lab data: $required. Re-clone your fork to restore the .lab folder."
+    [ -e "$required" ] || die "Missing lab data: $required. Re-clone your fork to restore the lab folder."
 done
 ok "lab data loaded"
 

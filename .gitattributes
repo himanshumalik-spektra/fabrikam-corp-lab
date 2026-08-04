@@ -1,4 +1,4 @@
-# Normalise line endings so the lab setup patches in .lab/patches apply
+# Normalise line endings so the lab setup patches in lab/patches apply
 # identically on Windows, macOS and Linux clones.
 * text eol=lf
 

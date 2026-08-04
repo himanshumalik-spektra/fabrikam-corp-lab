@@ -9,8 +9,8 @@ cat <<'BANNER'
   This fork has no issues or pull requests yet - forking never copies them.
   Create them in your own fork with one command:
 
-      bash .lab/setup-lab.sh --dry-run    # preview, changes nothing
-      bash .lab/setup-lab.sh              # 32 issues + 5 pull requests
+      bash lab/setup-lab.sh --dry-run     # preview, changes nothing
+      bash lab/setup-lab.sh               # 32 issues + 5 pull requests
 
   Then explore the code:
 
