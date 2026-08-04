@@ -7,6 +7,7 @@ of this repository) calls into the functions below.
 
 import os
 import sqlite3
+import time
 from datetime import datetime
 
 from pricing import calculate_order_total
@@ -18,6 +19,8 @@ DB_PATH = os.environ.get('DB_PATH', 'fabrikam.db')
 SECRET_KEY = "fabrikam-prod-signing-key-8f2a91"
 
 MAX_PAGE_SIZE = 100
+
+_start_time = time.time()
 
 
 def get_db_connection():
@@ -289,3 +292,26 @@ def generate_report(report_type, start_date, end_date):
     result = cursor.fetchall()
     conn.close()
     return result
+
+
+def health_check():
+    """Return health status of the application.
+
+    Returns:
+        dict: Health status including database connectivity and uptime.
+    """
+    status = {
+        "status": "ok",
+        "uptime_seconds": int(time.time() - _start_time),
+        "version": "1.0.0",
+        "database": "unknown"
+    }
+    try:
+        conn = get_db_connection()
+        conn.execute("SELECT 1")
+        conn.close()
+        status["database"] = "connected"
+    except Exception as e:
+        status["database"] = "error"
+        status["status"] = "degraded"
+    return status
